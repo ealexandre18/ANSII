@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto-évaluation : Guide d'hygiène informatique (ANSSI)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f0f4f8;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            margin: 0;
+            padding: 30px 20px;
+            color: #1a2a3f;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            padding: 2rem 2rem 2.5rem 2rem;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            margin-top: 0;
+            margin-bottom: 0.25rem;
+            color: #003366;
+            border-left: 6px solid #e2001a;
+            padding-left: 1.2rem;
+        }
+
+        .subhead {
+            color: #2c3e66;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+            font-weight: 500;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+            padding-left: 1.5rem;
+        }
+
+        .badge-anssi {
+            background: #eef2fa;
+            display: inline-block;
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #0055a4;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.3px;
+        }
+
+        .question-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 24px;
+            margin-bottom: 1.5rem;
+            padding: 1.2rem 1.8rem;
+            transition: box-shadow 0.2s, background 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .question-card:hover {
+            border-color: #cbdde9;
+            box-shadow: 0 8px 18px rgba(0, 51, 102, 0.08);
+        }
+
+        .question-text {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: #0b2b42;
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .q-num {
+            background: #e9edf2;
+            border-radius: 40px;
+            padding: 0.1rem 0.7rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #2c3e66;
+        }
+
+        .ref-theme {
+            font-size: 0.7rem;
+            background: #f0f6fa;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            font-weight: normal;
+            color: #0077be;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin: 0.8rem 0 0.4rem;
+        }
+
+        .opt {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #f9fbfd;
+            padding: 0.4rem 1rem 0.4rem 0.8rem;
+            border-radius: 60px;
+            border: 1px solid #dfe7ef;
+            transition: all 0.1s;
+            cursor: pointer;
+        }
+
+        input[type="radio"] {
+            accent-color: #1a6d9f;
+            width: 1.1rem;
+            height: 1.1rem;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        label {
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            color: #1f3b4c;
+        }
+
+        .opt.selected {
+            background: #e3f0f9;
+            border-color: #7fa1c0;
+        }
+
+        .progress-container {
+            margin: 2rem 0 1.2rem;
+            background: #eef2f7;
+            border-radius: 40px;
+            height: 10px;
+            width: 100%;
+        }
+
+        .progress-fill {
+            background: #1e6f3f;
+            width: 0%;
+            height: 10px;
+            border-radius: 40px;
+            transition: width 0.2s ease;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .score-box {
+            background: #eef2fa;
+            border-radius: 36px;
+            padding: 0.4rem 1.2rem;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        button {
+            background: white;
+            border: 1.5px solid #2c5a7a;
+            padding: 0.7rem 1.6rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #1f4e6e;
+        }
+
+        button.primary {
+            background: #003b6f;
+            border: none;
+            color: white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        button.primary:hover {
+            background: #002a50;
+            transform: scale(0.98);
+        }
+
+        button:hover {
+            background: #e3edf5;
+        }
+
+        .results-panel {
+            margin-top: 2rem;
+            background: #f8fafc;
+            border-radius: 28px;
+            padding: 1.2rem 1.8rem;
+            border-left: 5px solid #003b6f;
+        }
+
+        .feedback {
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border-color: #e2edf2;
+        }
+
+        footer {
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 2rem;
+            color: #6c86a3;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 1.2rem;
+            }
+            .question-card {
+                padding: 1rem;
+            }
+            .options {
+                gap: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="badge-anssi">Référentiel ANSSI · Guide d'hygiène informatique (42 mesures)</div>
+    <h1>Auto‑diagnostic sécurité SI</h1>
+    <div class="subhead">Évaluez la maturité de votre entité sur 20 mesures essentielles inspirées du guide.</div>
+
+    <div class="stats">
+        <div><strong>⚙️ Niveau de mise en œuvre</strong> — Standard / Renforcé / Non atteint</div>
+        <div class="score-box" id="scoreDisplay">📊 Score : 0 / 100</div>
+    </div>
+    <div class="progress-container">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <form id="quizForm">
+        <div id="questionsContainer"></div>
+    </form>
+
+    <div class="action-buttons">
+        <button id="resetBtn">⟳ Réinitialiser le questionnaire</button>
+        <button id="submitBtn" class="primary">📋 Évaluer mon niveau de conformité</button>
+    </div>
+
+    <div id="resultsArea" class="results-panel" style="display: none;">
+        <h3 style="margin-top: 0;">📈 Résultats & pistes d'amélioration</h3>
+        <div id="detailedFeedback" class="feedback"></div>
+    </div>
+    <footer>Basé sur le Guide d’hygiène informatique ANSSI (v2). Les questions reprennent 20 règles clés parmi les 42. Chaque réponse est interprétée selon les niveaux « standard » et « renforcé » décrits dans le guide.</footer>
+</div>
+
+<script>
+    // --- 20 questions construites à partir du guide ANSSI (mesures 1 à 40 environ)
+    const questions = [
+        { id: 1, text: "Les équipes techniques (admin, RSSI, dev) suivent-elles des formations régulières à la sécurité des SI (législation, durcissement, cloisonnement) ?", theme: "I. Former", standard: 60, reinforced: 100, levelDesc: "Standard: formation à l'arrivée + annuelle. Renforcé: programme détaillé + charte." },
+        { id: 2, text: "Les utilisateurs sont-ils sensibilisés aux bonnes pratiques (mots de passe, signalement d'incidents, verrouillage session) ?", theme: "I. Sensibiliser", standard: 60, reinforced: 100, levelDesc: "Std: actions régulières, affichage, intranet. Renf: charte signée, campagne formelle." },
+        { id: 3, text: "L'entité maîtrise-t-elle les risques d'infogérance (contrats, exigences de sécurité, auditabilité) ?", theme: "I. Infogérance", standard: 60, reinforced: 100, levelDesc: "Std: clauses de réversibilité, exigences sécurité. Renf: plan d’assurance sécurité (PAS) formel." },
+        { id: 4, text: "Les données sensibles et serveurs critiques sont-ils identifiés avec une cartographie réseau à jour ?", theme: "II. Connaître SI", standard: 60, reinforced: 100, levelDesc: "Std: schéma simplifié et localisation des données sensibles. Renf: revue périodique + processus formel." },
+        { id: 5, text: "Inventaire exhaustif des comptes privilégiés (admin, accès spéciaux) tenu à jour et revu régulièrement ?", theme: "II. Comptes privilégiés", standard: 60, reinforced: 100, levelDesc: "Std: liste des comptes admin et droits supérieurs. Renf: nomenclature stricte, revue semestrielle." },
+        { id: 6, text: "Les procédures d’arrivée/départ/changement de fonction sont-elles définies (révocation accès, restitution badges) ?", theme: "II. Gestion RH", standard: 60, reinforced: 100, levelDesc: "Std: processus lié RH. Renf: formalisation et mise à jour annuelle." },
+        { id: 7, text: "Seuls les équipements maîtrisés par l’entité sont autorisés à se connecter au réseau (pas de BYOD non contrôlé) ?", theme: "II. Connexion", standard: 60, reinforced: 100, levelDesc: "Std: organisation + SSID invités. Renf: authentification 802.1X des postes." },
+        { id: 8, text: "Les comptes sont nominatifs et on distingue les comptes utilisateurs des comptes d’administration ?", theme: "III. Authentification", standard: 60, reinforced: 100, levelDesc: "Std: identifiants différents, comptes génériques marginaux. Renf: journalisation des connexions admin." },
+        { id: 9, text: "Les droits d’accès aux ressources sensibles (répertoires, bases) sont strictement contrôlés et révisés régulièrement ?", theme: "III. Contrôle accès", standard: 60, reinforced: 100, levelDesc: "Std: restriction par population et revue des droits. Renf: revue automatisée + traçabilité." },
+        { id: 10, text: "Une politique de mots de passe robuste est-elle définie et vérifiée (complexité, blocage après échecs) ?", theme: "III. Mots de passe", standard: 60, reinforced: 100, levelDesc: "Std: règles de complexité, blocage temporaire. Renf: audit robustesse + authentification forte." },
+        { id: 11, text: "Les mots de passe stockés sont-ils protégés (coffre-fort numérique, chiffrement) ?", theme: "III. Stockage secrets", standard: 60, reinforced: 100, levelDesc: "Std: utilisation de coffre-fort ou chiffrement. Renf: gestion centralisée des secrets." },
+        { id: 12, text: "Les identifiants et mots de passe par défaut des équipements/services sont systématiquement modifiés dès l’installation ?", theme: "III. Config par défaut", standard: 60, reinforced: 100, levelDesc: "Std: changement immédiat. Renf: renouvellement périodique des mots de passe." },
+        { id: 13, text: "Une authentification forte (2 facteurs) est-elle utilisée pour les accès sensibles (VPN, admin, données critiques) ?", theme: "III. Authentification forte", standard: 60, reinforced: 100, levelDesc: "Std: MFA sur zones critiques. Renf: carte à puce ou OTP généralisé." },
+        { id: 14, text: "Les postes bénéficient-ils d’un niveau minimal de sécurité (pare-feu local, antivirus, chiffrement disque, autorun désactivé) ?", theme: "IV. Sécuriser postes", standard: 60, reinforced: 100, levelDesc: "Std: antivirus, pare-feu local, chiffrement données. Renf: sauvegardes déconnectées + vérifiées." },
+        { id: 15, text: "L’utilisation de supports amovibles est-elle contrôlée (interdiction clés inconnues, inspection antivirus) ?", theme: "IV. Supports amovibles", standard: 60, reinforced: 100, levelDesc: "Std: sensibilisation, scan antivirus. Renf: blocage exécution programmes, destruction sécurisée." },
+        { id: 16, text: "Le réseau est segmenté (zones séparées) avec un filtrage entre les zones (postes, serveurs, admin) ?", theme: "V. Segmentation", standard: 60, reinforced: 100, levelDesc: "Std: segmentation VLAN / zones. Renf: cloisonnement physique ou IPsec + règles précises." },
+        { id: 17, text: "Les connexions Wi-Fi utilisent WPA2-AES avec authentification centralisée (certificats) et SSID invités séparés ?", theme: "V. Wi-Fi sécurisé", standard: 60, reinforced: 100, levelDesc: "Std: WPA2, mot de passe complexe, SSID invité. Renf: 802.1X / certificats clients." },
+        { id: 18, text: "L’accès à Internet passe par une passerelle sécurisée (proxy avec authentification, filtrage, journalisation) ?", theme: "V. Passerelle Internet", standard: 60, reinforced: 100, levelDesc: "Std: proxy + pare-feu. Renf: analyse antivirus, filtrage URL, redondance." },
+        { id: 19, text: "Les postes d’administration n’ont pas accès direct à Internet et utilisent un réseau d’administration cloisonné ?", theme: "VI. Admin sécurisée", standard: 60, reinforced: 100, levelDesc: "Std: pas d’accès Internet depuis postes admin + VLAN dédié. Renf: réseau d’admin chiffré (IPsec) et zone de transfert." },
+        { id: 20, text: "Une politique de mise à jour est définie (correctifs sécurité appliqués sous 1 mois) et les composants obsolètes isolés ?", theme: "VIII. Mise à jour", standard: 60, reinforced: 100, levelDesc: "Std: correctifs mensuels, inventaire logiciel. Renf: qualification préalable + tests, isolation stricte." }
+    ];
+
+    // Stockage des réponses : chaque réponse est un nombre (0 = non atteint, 1 = standard, 2 = renforcé)
+    let answers = new Array(questions.length).fill(null);
+    let scorePercentage = 0;
+
+    function renderQuestions() {
+        const container = document.getElementById('questionsContainer');
+        if (!container) return;
+        container.innerHTML = '';
+        questions.forEach((q, idx) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.dataset.qid = q.id;
+            const standardLabel = "✅ Standard";
+            const reinforcedLabel = "🔒 Renforcé";
+            const noneLabel = "⚠️ Non atteint";
+            const selectedVal = answers[idx];
+            card.innerHTML = `
+                <div class="question-text">
+                    <span class="q-num">${idx+1}</span>
+                    ${escapeHtml(q.text)}
+                    <span class="ref-theme">${q.theme}</span>
+                </div>
+                <div class="options" data-qidx="${idx}">
+                    <div class="opt ${selectedVal === 0 ? 'selected' : ''}" data-value="0">
+                        <input type="radio" name="q${idx}" id="q${idx}_none" value="0" ${selectedVal === 0 ? 'checked' : ''}>
+                        <label for="q${idx}_none">${noneLabel}</label>
+                    </div>
+                    <div class="opt ${selectedVal === 1 ? 'selected' : ''}" data-value="1">
+                        <input type="radio" name="q${idx}" id="q${idx}_std" value="1" ${selectedVal === 1 ? 'checked' : ''}>
+                        <label for="q${idx}_std">${standardLabel}</label>
+                    </div>
+                    <div class="opt ${selectedVal === 2 ? 'selected' : ''}" data-value="2">
+                        <input type="radio" name="q${idx}" id="q${idx}_strong" value="2" ${selectedVal === 2 ? 'checked' : ''}>
+                        <label for="q${idx}_strong">${reinforcedLabel}</label>
+                    </div>
+                </div>
+                <div style="font-size:0.7rem; color:#4a6a85; margin-top:6px;">📘 ${q.levelDesc}</div>
+            `;
+            container.appendChild(card);
+            // attach event listeners aux radios
+            const radioInputs = card.querySelectorAll('input[type="radio"]');
+            radioInputs.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    const val = parseInt(e.target.value);
+                    answers[idx] = val;
+                    updateLocalStyle(card, idx, val);
+                    updateProgressAndScore();
+                });
+            });
+            // mise à jour du style clic sur .opt
+            const optsDivs = card.querySelectorAll('.opt');
+            optsDivs.forEach(optDiv => {
+                optDiv.addEventListener('click', (e) => {
+                    const radio = optDiv.querySelector('input[type="radio"]');
+                    if (radio && !radio.checked) {
+                        radio.checked = true;
+                        const event = new Event('change', { bubbles: true });
+                        radio.dispatchEvent(event);
+                    }
+                });
+            });
+        });
+    }
+
+    function updateLocalStyle(card, idx, val) {
+        const opts = card.querySelectorAll('.opt');
+        opts.forEach((opt, i) => {
+            const optVal = parseInt(opt.dataset.value);
+            if (optVal === val) {
+                opt.classList.add('selected');
+            } else {
+                opt.classList.remove('selected');
+            }
+        });
+    }
+
+    function computeScore() {
+        let totalPoints = 0;
+        let maxPoints = 0;
+        for (let i = 0; i < questions.length; i++) {
+            const ans = answers[i];
+            if (ans !== null && ans !== undefined) {
+                if (ans === 1) totalPoints += 60;   // standard: 60% de la mesure (valeur indicative)
+                else if (ans === 2) totalPoints += 100; // renforcé: 100%
+                // non atteint = 0
+            }
+            maxPoints += 100;
+        }
+        if (maxPoints === 0) return 0;
+        return Math.round((totalPoints / maxPoints) * 100);
+    }
+
+    function updateProgressAndScore() {
+        const percentage = computeScore();
+        scorePercentage = percentage;
+        const fill = document.getElementById('progressFill');
+        const scoreSpan = document.getElementById('scoreDisplay');
+        if (fill) fill.style.width = percentage + '%';
+        if (scoreSpan) scoreSpan.innerHTML = `📊 Score : ${percentage} / 100`;
+        if (percentage === 100) fill.style.background = "#2b7a3e";
+        else if (percentage >= 70) fill.style.background = "#2f855a";
+        else if (percentage >= 40) fill.style.background = "#e68a2e";
+        else fill.style.background = "#b33b2c";
+    }
+
+    function resetAll() {
+        for (let i = 0; i < answers.length; i++) {
+            answers[i] = null;
+        }
+        renderQuestions();  // recrée tout
+        updateProgressAndScore();
+        const resultsDiv = document.getElementById('resultsArea');
+        if (resultsDiv) resultsDiv.style.display = 'none';
+    }
+
+    function generateDetailedFeedback() {
+        let feedbackHtml = `<p><strong>Synthèse personnalisée</strong> — basée sur les 20 règles extraites du guide ANSSI.</p><ul>`;
+        let standardCount = 0, reinforcedCount = 0, nonCount = 0;
+        for (let i = 0; i < questions.length; i++) {
+            const ans = answers[i];
+            if (ans === 1) standardCount++;
+            else if (ans === 2) reinforcedCount++;
+            else nonCount++;
+        }
+        feedbackHtml += `<li>✅ Niveau standard atteint : ${standardCount} mesure(s)</li>`;
+        feedbackHtml += `<li>🔒 Niveau renforcé atteint : ${reinforcedCount} mesure(s)</li>`;
+        feedbackHtml += `<li>⚠️ Mesures non atteintes : ${nonCount}</li>`;
+        feedbackHtml += `</ul>`;
+
+        if (nonCount > 0) {
+            feedbackHtml += `<hr><p><strong>📌 Priorités pour atteindre le socle standard :</strong></p><ul>`;
+            for (let i = 0; i < questions.length; i++) {
+                if (answers[i] === null || answers[i] === 0) {
+                    feedbackHtml += `<li><strong>Question ${i+1} :</strong> ${questions[i].text.substring(0, 100)}… <br> <span style="color:#004070;">Recommandation ANSSI : ${questions[i].levelDesc}</span></li>`;
+                }
+            }
+            feedbackHtml += `</ul>`;
+        } else {
+            feedbackHtml += `<hr><p>🏆 Toutes les mesures standards sont couvertes. Passez au niveau renforcé ! Vérifiez l'authentification forte, le cloisonnement avancé, les audits formels (mesures 38,41,42).</p>`;
+        }
+
+        if (reinforcedCount >= 12 && standardCount + reinforcedCount === questions.length) {
+            feedbackHtml += `<p style="background:#dff0e2; padding:8px; border-radius:18px;">✨ Excellente maturité ! Pensez à l'analyse de risques formelle (EBIOS) et aux produits qualifiés ANSSI (mesure 41,42).</p>`;
+        } else if (scorePercentage < 40) {
+            feedbackHtml += `<p style="background:#ffe1da; padding:8px; border-radius:18px;">⚠️ Des efforts significatifs sont nécessaires. Commencez par les règles "standard" : cartographie, comptes privilégiés, pare-feu local, segmentation de base.</p>`;
+        } else {
+            feedbackHtml += `<p>📘 Poursuivez l’amélioration continue : revue des comptes privilégiés, authentification forte, politique de sauvegarde vérifiée, journalisation centralisée.</p>`;
+        }
+
+        feedbackHtml += `<hr><p><em>Référence : Guide d’hygiène informatique ANSSI (42 mesures) — niveaux Standard / Renforcé.</em></p>`;
+        return feedbackHtml;
+    }
+
+    function showResults() {
+        let anyAnswered = answers.some(a => a !== null);
+        if (!anyAnswered) {
+            alert("Veuillez répondre à au moins une question pour obtenir une évaluation.");
+            return;
+        }
+        const detailed = generateDetailedFeedback();
+        const resultsDiv = document.getElementById('resultsArea');
+        const feedbackDiv = document.getElementById('detailedFeedback');
+        if (resultsDiv && feedbackDiv) {
+            feedbackDiv.innerHTML = detailed;
+            resultsDiv.style.display = 'block';
+            window.scrollTo({ top: resultsDiv.offsetTop - 20, behavior: 'smooth' });
+        }
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        renderQuestions();
+        updateProgressAndScore();
+
+        const resetBtn = document.getElementById('resetBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        if (resetBtn) resetBtn.addEventListener('click', resetAll);
+        if (submitBtn) submitBtn.addEventListener('click', showResults);
+    });
+</script>
+</body>
+</html>
